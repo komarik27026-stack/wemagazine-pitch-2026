@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>МЫ — Партнёрское предложение 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ── INNER VIEW SYSTEM ─────────────────────────────── */
+.view{display:none!important}.view.active{display:block!important}
+.feat-card.clickable{cursor:pointer;position:relative}
+.feat-card.clickable::after{content:'Открыть полный проект →';position:absolute;bottom:var(--s6);right:var(--s6);font-size:var(--tx-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);opacity:0;transition:opacity var(--tr)}
+.feat-card.clickable:hover::after{opacity:1}
+.breadcrumb{display:flex;align-items:center;gap:var(--s2);font-size:var(--tx-xs);color:rgba(255,255,255,.3);margin-bottom:var(--s8);flex-wrap:wrap}
+.breadcrumb a{color:rgba(255,255,255,.3);transition:color var(--tr)}.breadcrumb a:hover{color:rgba(255,255,255,.75)}
+.inner-hero{position:relative;overflow:hidden;background:#0a0a0a;padding:clamp(var(--s16),10vw,var(--s24)) clamp(var(--s6),5vw,var(--s16)) var(--s16)}
+.inner-hero-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s1);padding-top:var(--s10);border-top:1px solid rgba(255,255,255,.1);margin-top:var(--s10)}
+.inner-kpi-val{font-family:var(--fd);font-size:var(--tx-xl);color:#fff;display:block;margin-bottom:var(--s1);line-height:1}
+.inner-kpi-lbl{font-size:var(--tx-xs);color:rgba(255,255,255,.35);letter-spacing:.06em;text-transform:uppercase}
+.inner-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18}
+.inner-hero-ovl{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.7) 0%,rgba(10,10,10,.97) 100%)}
+.inner-hero-inner{position:relative;z-index:2;max-width:var(--cw);margin:0 auto}
+.ptabs{display:flex;gap:0;border-bottom:2px solid var(--div);margin-bottom:var(--s10);overflow-x:auto}
+.ptab{padding:var(--s3) var(--s6);font-size:var(--tx-sm);font-weight:500;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:color var(--tr),border-color var(--tr)}
+.ptab:hover{color:var(--txt)}.ptab.active{color:var(--txt);border-bottom-color:var(--acc2)}
+.ptab-content{display:none}.ptab-content.active{display:block}
+.loc-meta{display:flex;flex-wrap:wrap;gap:var(--s5);padding:var(--s5) var(--s6);background:var(--bg2);border-radius:var(--r-xl);border:1px solid var(--div);margin-bottom:var(--s8)}
+.loc-meta-item strong{display:block;font-weight:600;font-size:var(--tx-sm);color:var(--txt)}
+.loc-meta-item span{font-size:var(--tx-sm);color:var(--mut)}
+.btable{width:100%;border-collapse:collapse;margin:var(--s6) 0;font-size:var(--tx-sm)}
+.btable th{text-align:left;padding:var(--s3) var(--s4);font-size:var(--tx-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--fnt);border-bottom:1px solid var(--div);background:var(--bg2)}
+.btable td{padding:var(--s3) var(--s4);border-bottom:1px solid var(--div);line-height:1.45;color:var(--txt)}
+.btable td:last-child{text-align:right;font-weight:600}
+.btable tr:last-child td{border-bottom:none}
+.btable .total td{font-weight:700;border-top:2px solid var(--div);background:var(--bg2)}
+.btable .total td:last-child{color:var(--acc2);font-size:var(--tx-base)}
+.rev-grid-light{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s4);margin-top:var(--s6)}
+.rev-card-light{background:var(--bg2);border:1px solid var(--div);border-radius:var(--r-lg);padding:1.75rem;transition:box-shadow var(--tr)}
+.rev-card-light:hover{box-shadow:var(--sh-md)}
+.rcl-amt{display:block;font-family:var(--fd);font-size:var(--tx-lg);color:var(--acc2);margin-bottom:var(--s3)}
+.rcl-title{font-family:var(--fd);font-size:var(--tx-base);color:var(--txt);margin-bottom:var(--s2);font-weight:400}
+.rcl-desc{font-size:var(--tx-sm);color:var(--mut);line-height:1.7;max-width:none}
+.team-tbl{width:100%;border-collapse:collapse;margin:var(--s6) 0;font-size:var(--tx-sm)}
+.team-tbl th{text-align:left;padding:var(--s3) var(--s4);font-size:var(--tx-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--fnt);border-bottom:1px solid var(--div);background:var(--bg2)}
+.team-tbl td{padding:var(--s4);border-bottom:1px solid var(--div);color:var(--txt);vertical-align:top}
+.team-tbl tr:last-child td{border-bottom:none}
+.team-tbl td:nth-child(2){text-align:center;color:var(--mut)}
+.team-tbl td:last-child{text-align:right;font-family:var(--fd);font-size:var(--tx-base);color:var(--acc2);white-space:nowrap}
+.fund-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:var(--s4);margin-top:var(--s6)}
+.fund-card{background:var(--bg);border:1px solid var(--div);border-radius:var(--r-xl);padding:var(--s6)}
+.fund-type{font-size:var(--tx-xs);text-transform:uppercase;letter-spacing:.1em;color:var(--fnt);margin-bottom:var(--s3)}
+.fund-name{font-weight:600;font-size:var(--tx-sm);margin-bottom:var(--s2);color:var(--txt)}
+.fund-amount{font-family:var(--fd);font-size:var(--tx-xl);color:var(--txt);margin-bottom:var(--s3);line-height:1}
+.fund-desc{font-size:var(--tx-sm);color:var(--mut);line-height:1.7;max-width:none}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:var(--s8) 0}
+.cmp-col{padding:var(--s6);background:var(--bg2);border:1px solid var(--div);border-radius:var(--r-xl)}
+.cmp-title{font-weight:700;font-size:var(--tx-sm);margin-bottom:var(--s5)}
+.cmp-title .lbl{display:inline-block;background:var(--txt);color:var(--inv);border-radius:var(--r-full);padding:1px 10px;font-size:var(--tx-xs);margin-right:var(--s2)}
+.cmp-row{display:flex;justify-content:space-between;padding:var(--s2) 0;font-size:var(--tx-sm);border-bottom:1px dashed var(--div)}
+.cmp-row:last-child{border-bottom:none}.cmp-row-k{color:var(--mut)}.cmp-row-v{font-weight:600;color:var(--txt)}
+.sumbox{display:flex;flex-wrap:wrap;gap:var(--s8);padding:var(--s6) var(--s8);background:var(--bg3);border-radius:var(--r-xl);border:1px solid var(--div);margin-top:var(--s8)}
+.sumbox-lbl{font-size:var(--tx-xs);color:var(--fnt);text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--s1)}
+.sumbox-val{font-family:var(--fd);font-size:var(--tx-xl);color:var(--txt)}.sumbox-val.accent{color:var(--acc2)}
+@media(max-width:700px){.cmp-grid{grid-template-columns:1fr}}
+
+:root,[data-theme=light]{
+  --tx-xs:clamp(.75rem,.7rem + .25vw,.875rem);--tx-sm:clamp(.875rem,.8rem + .35vw,1rem);
+  --tx-base:clamp(1rem,.95rem + .25vw,1.125rem);--tx-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+  --tx-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--tx-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+  --tx-hero:clamp(3rem,.5rem + 7vw,8rem);
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;--s8:2rem;
+  --s10:2.5rem;--s12:3rem;--s16:4rem;--s20:5rem;--s24:6rem;
+  --bg:#fff;--bg2:#f5f5f6;--bg3:#eaeaec;--div:#e0e0e3;--bdr:#d0d0d3;
+  --txt:#0a0a0a;--mut:#7e8085;--fnt:#a8aaad;--inv:#fff;
+  --acc:#7e8085;--acc2:#5a5c61;--blk:#0a0a0a;
+  --r-sm:.25rem;--r-md:.5rem;--r-lg:.75rem;--r-xl:1.25rem;--r-full:9999px;
+  --sh-sm:0 1px 4px rgba(10,10,10,.07);--sh-md:0 6px 24px rgba(10,10,10,.09);--sh-lg:0 20px 60px rgba(10,10,10,.13);
+  --fd:'Playfair Display',Georgia,serif;--flogo:'Yeseva One',Georgia,serif;--fb:'Inter','Helvetica Neue',sans-serif;
+  --tr:200ms cubic-bezier(.16,1,.3,1);--cw:1120px;
+}
+[data-theme=dark]{
+  --bg:#0d0c0b;--bg2:#141412;--bg3:#1a1a1c;--div:#262628;--bdr:#313133;
+  --txt:#e8e8ea;--mut:#9a9a9e;--fnt:#5a5a5d;--inv:#0d0c0b;
+  --acc:#a8aaad;--acc2:#c8cacd;
+  --sh-sm:0 1px 4px rgba(0,0,0,.3);--sh-md:0 6px 24px rgba(0,0,0,.45);--sh-lg:0 20px 60px rgba(0,0,0,.6);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;scroll-behavior:smooth;scroll-padding-top:var(--s16)}
+body{min-height:100dvh;line-height:1.6;font-family:var(--fb);font-size:var(--tx-base);color:var(--txt);background:var(--bg)}
+img,picture,video,canvas,svg{display:block;max-width:100%;height:auto}
+ul[role=list],ol[role=list]{list-style:none}
+input,button,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,h4,h5,h6{text-wrap:balance;line-height:1.15}
+p,li,figcaption{text-wrap:pretty;max-width:72ch}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;background:none;border:none}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 clamp(var(--s6),4vw,var(--s12));background:rgba(var(--bg-rgb,255,255,255),.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--div)}
+[data-theme=dark] .nav-bar{background:rgba(13,12,11,.88)}
+.nav-logo{display:flex;align-items:center;line-height:1}.nav-logo img{height:44px;width:44px;object-fit:contain;display:block}
+.nav-links{display:flex;gap:var(--s8);list-style:none}
+.nav-links a{font-size:var(--tx-sm);color:var(--mut);transition:color var(--tr)}
+.nav-links a:hover{color:var(--txt)}
+.nav-r{display:flex;align-items:center;gap:var(--s4)}
+.th-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--r-full);color:var(--mut);transition:color var(--tr),background var(--tr)}
+.th-btn:hover{color:var(--txt);background:var(--bg3)}
+.cta-pill{background:var(--txt);color:var(--inv);padding:var(--s2) var(--s5);border-radius:var(--r-full);font-size:var(--tx-sm);font-weight:600;transition:background var(--tr)}
+.cta-pill:hover{background:var(--acc2)}
+
+/* HERO */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-ovl{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,rgba(0,0,0,.72) 60%,rgba(0,0,0,.93) 100%)}
+.hero-inner{position:relative;z-index:2;max-width:var(--cw);margin:0 auto;padding:0 clamp(var(--s6),5vw,var(--s16));padding-bottom:clamp(var(--s12),8vw,var(--s20))}
+.hero-tag{font-size:var(--tx-xs);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:var(--s5)}
+.hero h1{font-family:var(--fd);font-weight:400;font-size:var(--tx-hero);color:#fff;line-height:.95;margin-bottom:var(--s6)}
+.hero h1 em{font-family:var(--fd);font-style:italic;color:var(--acc)}
+.hero-sub{font-size:var(--tx-lg);color:rgba(255,255,255,.65);max-width:52ch;line-height:1.6;margin-bottom:var(--s10)}
+.hero-btns{display:flex;gap:var(--s4);flex-wrap:wrap}
+.btn-w{background:#fff;color:#0a0a0a;padding:var(--s4) var(--s8);border-radius:var(--r-full);font-size:var(--tx-base);font-weight:600;transition:background var(--tr)}
+.btn-w:hover{background:var(--acc)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.75);padding:var(--s4) var(--s8);border-radius:var(--r-full);font-size:var(--tx-base);font-weight:500;transition:border-color var(--tr),color var(--tr)}
+.btn-ghost:hover{border-color:#fff;color:#fff}
+.scroll-hint{position:absolute;bottom:var(--s8);right:clamp(var(--s6),5vw,var(--s16));display:flex;align-items:center;gap:var(--s3);color:rgba(255,255,255,.3);font-size:var(--tx-xs);letter-spacing:.1em;text-transform:uppercase;z-index:2}
+.scroll-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* MISSION */
+.mission{max-width:var(--cw);margin:0 auto;padding:clamp(var(--s12),6vw,var(--s20)) clamp(var(--s6),5vw,var(--s16));border-bottom:1px solid var(--div)}
+.mission blockquote{font-family:var(--fd);font-size:var(--tx-xl);font-style:italic;color:var(--txt);margin-bottom:var(--s5);line-height:1.3}
+.mission p{font-size:var(--tx-base);color:var(--mut);line-height:1.8;max-width:66ch}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);max-width:var(--cw);margin:0 auto;border-bottom:1px solid var(--div)}
+.stat-item{padding:clamp(var(--s8),4vw,var(--s12)) clamp(var(--s6),3vw,var(--s10));border-right:1px solid var(--div)}
+.stat-item:last-child{border-right:none}
+.sval{display:block;font-family:var(--fd);font-size:var(--tx-xl);color:var(--txt);margin-bottom:var(--s2);line-height:1.1}
+.slbl{font-size:var(--tx-sm);color:var(--mut);line-height:1.5;max-width:none}
+.ssrc{font-size:var(--tx-xs);color:var(--fnt);margin-top:var(--s2);font-style:italic}
+
+/* SECTIONS */
+.sec{padding:clamp(var(--s12),7vw,var(--s24)) clamp(var(--s6),5vw,var(--s16))}
+.w{max-width:var(--cw);margin:0 auto}
+.sec-ey{font-size:var(--tx-xs);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fnt);margin-bottom:var(--s4)}
+.sec-h{font-family:var(--fd);font-size:var(--tx-2xl);color:var(--txt);margin-bottom:var(--s5);line-height:1.15}
+.sec-sub{font-size:var(--tx-base);color:var(--mut);max-width:62ch;line-height:1.8;margin-bottom:clamp(var(--s10),5vw,var(--s16))}
+
+/* FEATURED CARD */
+.feat-card{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--bg2);border:1px solid var(--div);border-radius:var(--r-xl);overflow:hidden;margin-bottom:var(--s5);transition:box-shadow var(--tr)}
+.feat-card:hover{box-shadow:var(--sh-lg)}
+.feat-card-img{overflow:hidden}
+.feat-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.feat-card:hover .feat-card-img img{transform:scale(1.04)}
+.feat-card-body{padding:clamp(var(--s8),4vw,var(--s12)) clamp(var(--s8),4vw,var(--s12));display:flex;flex-direction:column;justify-content:center}
+.fc-num{font-family:var(--fd);font-size:clamp(5rem,9vw,8rem);color:var(--div);line-height:1;margin-bottom:var(--s2)}
+.fc-tag{font-size:var(--tx-xs);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2)}
+.feat-card-body h3{font-family:var(--fd);font-size:var(--tx-xl);color:var(--txt);line-height:1.2}
+.feat-card-body>p{font-size:var(--tx-sm);color:var(--mut);line-height:1.8;max-width:none}
+.flist{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--div);list-style:none;display:flex;flex-direction:column;gap:var(--s3)}
+.flist li{display:flex;align-items:flex-start;gap:var(--s3);font-size:var(--tx-sm);color:var(--mut);line-height:1.55;max-width:none}
+.fdot{width:4px;height:4px;border-radius:50%;background:var(--acc);flex-shrink:0;margin-top:.55em}
+.fc-tags{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.tag{background:var(--bg3);border:1px solid var(--div);border-radius:var(--r-full);padding:2px var(--s3);font-size:var(--tx-xs);font-weight:600;color:var(--mut)}
+
+/* PRODUCT GRID */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:var(--s5)}
+.prod-card{background:var(--bg2);border:1px solid var(--div);border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow var(--tr),transform var(--tr)}
+.prod-card:hover{box-shadow:var(--sh-lg);transform:translateY(-2px)}
+.pc-img{aspect-ratio:16/9;overflow:hidden}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.prod-card:hover .pc-img img{transform:scale(1.05)}
+.pc-body{padding:1.75rem var(--s6);flex:1;display:flex;flex-direction:column}
+.pc-num{font-family:var(--fd);font-size:clamp(3.5rem,6vw,5rem);color:var(--div);line-height:1;margin-bottom:var(--s1)}
+.pc-tag{font-size:var(--tx-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fnt);margin-bottom:var(--s3);display:block}
+.prod-card h3{font-family:var(--fd);font-size:var(--tx-xl);color:var(--txt);margin-bottom:var(--s3);line-height:1.2}
+.pc-body>p{font-size:var(--tx-sm);color:var(--mut);flex:1;line-height:1.75;max-width:none}
+.pc-feats{margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--div);list-style:none;display:flex;flex-direction:column;gap:var(--s2)}
+.pc-feats li{display:flex;align-items:flex-start;gap:var(--s3);font-size:var(--tx-sm);color:var(--mut);line-height:1.55;max-width:none}
+
+/* GOVT BANNER */
+.law-band{background:var(--bg);border:1px solid var(--bdr);border-radius:var(--r-xl);padding:var(--s8) var(--s10);display:grid;grid-template-columns:auto 1fr;gap:var(--s8);align-items:start;margin-top:var(--s8)}
+.law-icon{color:var(--acc2);width:28px;height:28px;flex-shrink:0}
+.law-band h3{font-family:var(--fd);font-size:var(--tx-lg);color:var(--txt);margin-bottom:var(--s3)}
+.law-band p{font-size:var(--tx-sm);color:var(--mut);line-height:1.75;max-width:none}
+.law-band small{font-size:var(--tx-xs);color:var(--fnt);font-style:italic;display:block;margin-top:var(--s3)}
+
+/* REVENUE SECTION */
+.rev-sec{background:#0a0a0a;color:#fff}
+.rev-sec .sec-ey{color:rgba(126,128,133,.8)}
+.rev-sec .sec-h{color:#fff}
+.rev-sec .sec-sub{color:rgba(255,255,255,.45)}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s4)}
+.rev-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);padding:1.75rem;transition:background var(--tr)}
+.rev-card:hover{background:rgba(255,255,255,.07)}
+.rc-icon{display:block;margin-bottom:var(--s4);color:var(--acc);width:24px;height:24px}
+.rev-card h3{font-family:var(--fd);font-size:var(--tx-lg);color:#fff;margin-bottom:var(--s3)}
+.rev-card p{font-size:var(--tx-sm);color:rgba(255,255,255,.45);line-height:1.7;max-width:none}
+.rc-amt{display:block;font-family:var(--fd);font-size:var(--tx-lg);color:var(--acc);margin-top:var(--s5);font-style:italic}
+.rc-src{display:block;font-size:var(--tx-xs);color:rgba(255,255,255,.2);margin-top:var(--s1);font-style:italic}
+.rev-total{background:rgba(126,128,133,.07);border:1px solid rgba(126,128,133,.2);border-radius:var(--r-lg);padding:var(--s8) var(--s10);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--s6);margin-top:var(--s8)}
+.rt-item{text-align:center}
+.rt-val{font-family:var(--fd);font-size:var(--tx-xl);color:var(--acc);display:block;margin-bottom:var(--s2)}
+.rt-lbl{font-size:var(--tx-xs);color:rgba(255,255,255,.35);letter-spacing:.08em;text-transform:uppercase}
+.rt-note{font-size:var(--tx-xs);color:rgba(255,255,255,.18);font-style:italic;margin-top:var(--s1);display:block}
+
+/* GOVT SECTION */
+.govt-sec{background:var(--bg2)}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s5)}
+.gc{background:var(--bg);border:1px solid var(--div);border-radius:var(--r-lg);padding:1.75rem}
+.gi{display:block;margin-bottom:var(--s4);color:var(--acc);width:28px;height:28px}
+.gc h3{font-family:var(--fd);font-size:var(--tx-base);color:var(--txt);margin-bottom:var(--s3);line-height:1.35}
+.gc p{font-size:var(--tx-sm);color:var(--mut);line-height:1.7;max-width:none}
+
+/* COLLAB */
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:var(--s12);align-items:center}
+.tc-img{border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--sh-lg)}
+.tc-img img{width:100%;height:100%;object-fit:cover}
+.tc-tx h2{font-family:var(--fd);font-size:var(--tx-2xl);margin-bottom:var(--s5)}
+.tc-tx p{font-size:var(--tx-base);color:var(--mut);line-height:1.8;margin-bottom:var(--s4);max-width:none}
+.dash-list{list-style:none;display:flex;flex-direction:column;gap:var(--s3)}
+.dash-list li{display:flex;gap:var(--s3);font-size:var(--tx-sm);color:var(--mut);line-height:1.6;max-width:none}
+.dash-list li::before{content:'—';color:var(--acc);font-family:var(--fd);flex-shrink:0}
+
+/* TIMELINE */
+.timeline{position:relative;display:flex;flex-direction:column}
+.timeline::before{content:'';position:absolute;left:26px;top:0;bottom:0;width:1px;background:var(--div)}
+.tl-item{display:flex;gap:var(--s5);padding-bottom:var(--s8);position:relative}
+.tl-dot{width:52px;height:52px;border-radius:var(--r-full);background:var(--txt);color:var(--inv);display:flex;align-items:center;justify-content:center;font-family:var(--fb);font-size:clamp(.55rem,.4rem + .5vw,.7rem);font-weight:700;letter-spacing:.02em;flex-shrink:0;position:relative;z-index:1;text-align:center;line-height:1.2}
+.tl-box{background:var(--bg2);border:1px solid var(--div);border-radius:var(--r-lg);padding:var(--s6);flex:1}
+.tl-ph{font-size:var(--tx-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fnt);margin-bottom:var(--s2)}
+.tl-box h3{font-family:var(--fd);font-size:var(--tx-lg);margin-bottom:var(--s2)}
+.tl-box p{font-size:var(--tx-sm);color:var(--mut);line-height:1.7;max-width:none}
+
+/* CTA */
+.cta-sec{text-align:center;background:var(--bg);padding:clamp(var(--s16),10vw,var(--s24)) clamp(var(--s6),5vw,var(--s16));border-top:1px solid var(--div)}
+.cta-sec h2{font-family:var(--fd);font-size:var(--tx-2xl);margin-bottom:var(--s5)}
+.cta-sec>div>p{font-size:var(--tx-lg);color:var(--mut);max-width:58ch;margin:0 auto var(--s10);line-height:1.75}
+.cta-btns{display:flex;gap:var(--s4);justify-content:center;flex-wrap:wrap}
+.btn-dk{background:var(--blk);color:var(--inv);padding:var(--s4) var(--s10);border-radius:var(--r-full);font-size:var(--tx-base);font-weight:600;transition:background var(--tr)}
+.btn-dk:hover{background:var(--acc2)}
+.btn-out{border:1.5px solid var(--bdr);color:var(--txt);padding:var(--s4) var(--s10);border-radius:var(--r-full);font-size:var(--tx-base);font-weight:600;transition:background var(--tr),color var(--tr),border-color var(--tr)}
+.btn-out:hover{background:var(--txt);color:var(--inv);border-color:var(--txt)}
+
+/* FOOTER */
+footer{background:var(--txt);padding:var(--s16) clamp(var(--s6),5vw,var(--s16)) var(--s10)}
+.footer-grid{max-width:var(--cw);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s12);padding-bottom:var(--s10);border-bottom:1px solid rgba(255,255,255,.08)}
+.fb-brand h3{font-family:var(--fd);font-size:var(--tx-xl);color:#fff;margin-bottom:var(--s4);font-style:italic}
+.fb-brand p{font-size:var(--tx-sm);color:rgba(255,255,255,.35);line-height:1.75;max-width:none}
+.fc h4{font-size:var(--tx-xs);font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:var(--s5)}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:var(--s3)}
+.fc a{font-size:var(--tx-sm);color:rgba(255,255,255,.35);transition:color var(--tr)}
+.fc a:hover{color:rgba(255,255,255,.9)}
+.footer-bottom{max-width:var(--cw);margin:var(--s8) auto 0;display:flex;justify-content:space-between;font-size:var(--tx-xs);color:rgba(255,255,255,.2)}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .stats-row{grid-template-columns:1fr 1fr}
+  .stat-item{border-right:none;border-bottom:1px solid var(--div)}
+  .feat-card{grid-template-columns:1fr}
+  .feat-card-img{aspect-ratio:16/9}
+  .tc{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:var(--s8)}
+  .nav-links{display:none}
+}
+@media(max-width:540px){
+  .nav-bar{padding:0 var(--s4)}
+  .sec{padding:var(--s12) var(--s4)}
+}
+</style>
+</head>
+<body>
+
+<div id="view-main" class="view active">
+<!-- NAV -->
+<header class="nav-bar">
+  <a href="#top" class="nav-logo" aria-label="МЫ Питч 2026"><img src="https://wemagazine.ru/wp-content/uploads/2023/11/cropped-logo-1200.png" alt="МЫ" /></a>
+  <nav aria-label="Навигация"><ul class="nav-links">
+    <li><a href="#products">Продукты</a></li>
+    <li><a href="#revenue">Монетизация</a></li>
+    <li><a href="#government">Государство</a></li>
+    <li><a href="#roadmap">Роадмап</a></li>
+  </ul></nav>
+  <div class="nav-r">
+    <button class="th-btn" data-theme-toggle aria-label="Тема">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="#cta" class="cta-pill">Обсудить</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img class="hero-img"
+    src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/ea0bfdf1-835f-49bb-abde-f85e9ab938b7.png"
+    alt="Муромский граффити-мурал на здании — молодёжное уличное искусство России"
+    width="1920" height="1456" loading="eager">
+  <div class="hero-ovl"></div>
+  <div class="hero-inner">
+    <p class="hero-tag">Партнёрское предложение &middot; Апрель 2026</p>
+    <h1>Россия —<br>это <em>МЫ</em></h1>
+    <p class="hero-sub">7 флагманских продуктов для журнала МЫ: от арт-пространств нового формата до государственного партнёрства в рамках Закона о креативных индустриях</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-w">Смотреть продукты</a>
+      <a href="#revenue" class="btn-ghost">Модель монетизации &rarr;</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="scroll-dot"></div><span>Листать</span>
+  </div>
+</section>
+
+<!-- MISSION -->
+<div class="mission">
+  <blockquote>«Мы — не просто журнал. Мы — движение»</blockquote>
+  <p>Журнал МЫ объединяет молодёжь России от 14 до 30 лет — интересных, умных, креативных, открытых и счастливых людей, которые строят будущее страны. Наша задача — создать для них экосистему возможностей.</p>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-item">
+    <span class="sval">14–30</span>
+    <p class="slbl">Целевая аудитория<br>журнала МЫ (лет)</p>
+  </div>
+  <div class="stat-item">
+    <span class="sval">до 2,5 млн &#8381;</span>
+    <p class="slbl">Максимальный грант НКО<br>«Росмолодёжь.Гранты»</p>
+    <p class="ssrc">fadm.gov.ru, 2025</p>
+  </div>
+  <div class="stat-item">
+    <span class="sval">№&nbsp;330-ФЗ</span>
+    <p class="slbl">Закон о креативных<br>индустриях</p>
+    <p class="ssrc">Вступил в силу 5 февр. 2025</p>
+  </div>
+  <div class="stat-item">
+    <span class="sval">до 2036</span>
+    <p class="slbl">Стратегия развития<br>креативной экономики РФ</p>
+    <p class="ssrc">Поручение Президента, апр. 2026</p>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="sec" id="products" style="background:var(--bg)">
+<div class="w">
+  <p class="sec-ey">Продуктовая линейка</p>
+  <h2 class="sec-h">7 флагманских продуктов</h2>
+  <p class="sec-sub">Каждый продукт усиливает миссию журнала МЫ, открывает новый канал дохода и закрепляет позицию на рынке молодёжных медиа и культуры.</p>
+
+  <!-- PRODUCT 01 - BIG FEATURED - CLICKABLE -->
+  <div class="feat-card clickable" onclick="showProject()" role="button" tabindex="0" aria-label="Открыть проект МЫ SPACE">
+    <div class="feat-card-img">
+      <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/0ba46480-ef5a-4d3e-a707-4959143f9fd0.png"
+        alt="МЫ SPACE — граффити и стрит-арт на зданиях, молодёжное арт-пространство"
+        width="1920" height="1456" loading="lazy">
+    </div>
+    <div class="feat-card-body">
+      <span class="fc-tag">&#9733; Флагман</span>
+      <div class="fc-num">01</div>
+      <h3>МЫ SPACE — Молодёжное арт-пространство</h3>
+      <p>Трансформируем городские площадки — парковки, дворы, склады — в живые культурные центры. Стены расписывает сама молодёжь баллончиками и красками; работы в рамах соседствуют с граффити. Здесь же: модные показы, фотовыставки, поп-апы молодых дизайнеров. Каждое событие — 50+ единиц контента для журнала.</p>
+      <ul class="flist">
+        <li><span class="fdot"></span>Аренда у города/девелоперов на условиях культурного партнёрства</li>
+        <li><span class="fdot"></span>Продажа билетов на открытия выставок и показы</li>
+        <li><span class="fdot"></span>Именные спонсорские пакеты (naming rights, pop-up брендинг)</li>
+        <li><span class="fdot"></span>Продажа работ молодых художников — комиссия журнала 20%</li>
+      </ul>
+      <div class="fc-tags"><span class="tag">Арт</span><span class="tag">Мода</span><span class="tag">Городская среда</span><span class="tag">Москва / регионы</span></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS 2–4 GRID -->
+  <div class="prod-grid" style="margin-bottom:var(--s5)">
+    <!-- 02 FASHION -->
+    <div class="prod-card">
+      <div class="pc-img">
+        <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/131a2f7670b91ce5fb2c67cb6c9ffc056e316a3d.jpg"
+          alt="МЫ FASHION WEEK — молодые дизайнеры, подиум, показ мод"
+          width="1920" height="1456" loading="lazy">
+      </div>
+      <div class="pc-body">
+        <span class="pc-tag">Мода</span>
+        <div class="pc-num">02</div>
+        <h3>МЫ FASHION WEEK</h3>
+        <p>Сезонные показы молодых дизайнеров на нестандартных площадках. Партнёрство с Московской неделей моды и BRICS Fashion Summit, где уже участвует команда журнала.</p>
+        <ul class="pc-feats">
+          <li><span class="fdot"></span>Продажа мест на показах брендам и байерам</li>
+          <li><span class="fdot"></span>Партнёрство с Агентством креативных индустрий Москвы</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 03 GALA -->
+    <div class="prod-card">
+      <div class="pc-img">
+        <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/1bd676887affd1d857653b2d922b6ac9dbaf7933.jpg"
+          alt="МЫ GALA — закрытый приём, молодые таланты и власть"
+          width="1920" height="1456" loading="lazy">
+      </div>
+      <div class="pc-body">
+        <span class="pc-tag">Нетворкинг</span>
+        <div class="pc-num">03</div>
+        <h3>МЫ GALA</h3>
+        <p>Закрытые приёмы, где молодые таланты встречают губернаторов, меценатов, топ-менеджеров. При поддержке фондов жён губернаторов и региональных культурных институтов.</p>
+        <ul class="pc-feats">
+          <li><span class="fdot"></span>Корпоративные столы и VIP-пакеты</li>
+          <li><span class="fdot"></span>Именное спонсорство региональных администраций</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 04 FOND -->
+    <div class="prod-card">
+      <div class="pc-img">
+        <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/253eeb72633f1a3cd9f901e3a003adf14000ddee.jpg"
+          alt="ФОНД МЫ — поддержка молодых художников и дизайнеров"
+          width="1920" height="1456" loading="lazy"
+          >
+      </div>
+      <div class="pc-body">
+        <span class="pc-tag">НКО</span>
+        <div class="pc-num">04</div>
+        <h3>ФОНД МЫ</h3>
+        <p>Независимый НКО-фонд для поддержки молодых художников, дизайнеров и музыкантов. Стипендии, резиденции, лоббирование в Правительстве РФ. Ежегодная премия «МЫ — будущее России».</p>
+        <ul class="pc-feats">
+          <li><span class="fdot"></span>Гранты Росмолодёжь до 2,5 млн ₽ / год</li>
+          <li><span class="fdot"></span>Корпоративные ESG-партнёры фонда</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS 5–7 GRID -->
+  <div class="prod-grid">
+    <!-- 05 DIGITAL -->
+    <div class="prod-card">
+      <div class="pc-img">
+        <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/32c013afb9a916c7568c28bae1ecdc8b7d8f03d4.jpg" alt="МЫ DIGITAL — подкаст студия, цифровые медиа" width="800" height="600" loading="lazy">
+      </div>
+      <div class="pc-body">
+        <span class="pc-tag">Digital</span>
+        <div class="pc-num">05</div>
+        <h3>МЫ DIGITAL</h3>
+        <p>Подкасты, видео-интервью с молодыми лидерами и губернаторами, нативные спецпроекты с брендами. Никакой бумаги — только digital-форматы и живые события.</p>
+        <ul class="pc-feats">
+          <li><span class="fdot"></span>Нативные спецпроекты 1–3 млн ₽ / год</li>
+          <li><span class="fdot"></span>Подписная модель Premium</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 06 FORUM -->
+    <div class="prod-card">
+      <div class="pc-img">
+        <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/eed39c7688c0169caf99da1f542b883a5b8c31de.jpg" alt="МЫ FORUM — молодые лидеры, форум, конференция" width="1024" height="711" loading="lazy">
+      </div>
+      <div class="pc-body">
+        <span class="pc-tag">Форум</span>
+        <div class="pc-num">06</div>
+        <h3>МЫ FORUM</h3>
+        <p>Ежегодный форум молодых лидеров, интегрированный в «Российское креативное десятилетие 2026–2036». Панели, питчинги, нетворкинг с властью, бизнесом и арт-сообществом.</p>
+        <ul class="pc-feats">
+          <li><span class="fdot"></span>Официальный партнёр Минэкономразвития</li>
+          <li><span class="fdot"></span>Международные гости из БРИКС</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 07 COLLAB -->
+    <div class="prod-card">
+      <div class="pc-img">
+        <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/67c2d1fa788517662a72ae3813122a41259e73d3.jpg" alt="МЫ COLLAB — международное сотрудничество, молодёжное искусство" width="987" height="990" loading="lazy">
+      </div>
+      <div class="pc-body">
+        <span class="pc-tag">Международный</span>
+        <div class="pc-num">07</div>
+        <h3>МЫ COLLAB</h3>
+        <p>Коллаборации с зарубежными брендами и изданиями в рамках БРИКС и СНГ. Совместные выпуски журнала, кросс-промо, участие в международных ярмарках молодёжного искусства.</p>
+        <ul class="pc-feats">
+          <li><span class="fdot"></span>Лицензионные соглашения 0,5–2 млн ₽ / год</li>
+          <li><span class="fdot"></span>Совместные коллекции с BRICS-брендами</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- REVENUE -->
+<section class="sec rev-sec" id="revenue">
+<div class="w">
+  <p class="sec-ey">Монетизация</p>
+  <h2 class="sec-h">Диверсифицированная модель</h2>
+  <p class="sec-sub">Диверсифицированная модель обеспечивает устойчивость: спонсорство, ивенты, цифровые продукты, гранты и международные партнёрства.</p>
+  <div class="rev-grid">
+    <div class="rev-card">
+      <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/></svg></span>
+      <h3>Продажа билетов</h3>
+      <p>Продажа билетов на МЫ SPACE, GALA, FASHION WEEK и FORUM. Корпоративные столы и VIP-пакеты.</p>
+      <span class="rc-amt">2–8 млн ₽/год</span>
+      <span class="rc-src">Ориентир: 4–8 событий в год × 0,5–2 млн ₽ каждое</span>
+    </div>
+    <div class="rev-card">
+      <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+      <h3>Корпоративное партнёрство</h3>
+      <p>Именные пакеты, naming rights для МЫ SPACE, брендинг на мероприятиях, лого в материалах журнала.</p>
+      <span class="rc-amt">2–5 млн ₽/год</span>
+      <span class="rc-src">3–5 партнёров × 500 тыс. — 2 млн ₽ за пакет</span>
+    </div>
+    <div class="rev-card">
+      <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <h3>Нативный контент</h3>
+      <p>Спецпроекты с брендами, нативные статьи, интеграции в подкасты, подписная модель Premium.</p>
+      <span class="rc-amt">1–3 млн ₽/год</span>
+      <span class="rc-src">Ориентир: 4–8 спецпроектов в год</span>
+    </div>
+    <div class="rev-card">
+      <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+      <h3>Гранты и субсидии</h3>
+      <p>ПФКИ (2026 конкурс открыт), Росмолодёжь.Гранты (НКО до 2,5 млн ₽), субсидии Правительства Москвы на культурные проекты.</p>
+      <span class="rc-amt">0,5–2,5 млн ₽/год</span>
+      <span class="rc-src">Источники: ПФКИ, Росмолодёжь — fadm.gov.ru, пфки.рф</span>
+    </div>
+    <div class="rev-card">
+      <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <h3>Международные лицензии</h3>
+      <p>Лицензионные соглашения с зарубежными изданиями, совместные коллекции с брендами БРИКС и СНГ.</p>
+      <span class="rc-amt">0,5–2 млн ₽/год</span>
+      <span class="rc-src">Ориентир: 2–4 международных проекта в год</span>
+    </div>
+    <div class="rev-card">
+      <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+      <h3>Арт + воркшопы</h3>
+      <p>Мастер-классы от резидентов фонда, комиссия 20% с продаж работ молодых художников на МЫ SPACE.</p>
+      <span class="rc-amt">0,5–1,5 млн ₽/год</span>
+      <span class="rc-src">Ориентир: 20–40 проданных работ + 10–20 воркшопов</span>
+    </div>
+  </div>
+  <div class="rev-total">
+    <div class="rt-item">
+      <span class="rt-val">6,5–22 млн</span>
+      <span class="rt-lbl">Совокупная выручка ₽/год</span>
+      <span class="rt-note">При полном запуске всех 7 продуктов</span>
+    </div>
+    <div class="rt-item">
+      <span class="rt-val">6 каналов</span>
+      <span class="rt-lbl">Источников дохода</span>
+      <span class="rt-note">Диверсифицированная модель</span>
+    </div>
+    <div class="rt-item">
+      <span class="rt-val">2026–2027</span>
+      <span class="rt-lbl">Горизонт первых доходов</span>
+      <span class="rt-note">Первые 3 продукта — Q3 2026</span>
+    </div>
+  </div>
+  <p style="font-size:var(--tx-xs);color:rgba(255,255,255,.18);font-style:italic;margin-top:var(--s5)">* Все цифры — оценочные диапазоны, основанные на рыночных аналогах российского ивент-рынка. Точные цифры согласовываются отдельно.</p>
+</div>
+</section>
+
+<!-- GOVERNMENT -->
+<section class="sec govt-sec" id="government">
+<div class="w">
+  <p class="sec-ey">Государственный контекст</p>
+  <h2 class="sec-h">Три ключевых закона и программы</h2>
+  <p class="sec-sub">Три законодательных и программных события 2024–2026 годов создают идеальный «ветер в спину» для партнёрства МЫ с государством.</p>
+  <div class="gg">
+    <div class="gc">
+      <span class="gi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+      <h3>Закон №&nbsp;330-ФЗ о креативных индустриях</h3>
+      <p>Вступил в силу 5 февраля 2025 года. Определяет понятие «креативная индустрия», устанавливает меры государственной поддержки, налоговые преференции и доступ к инфраструктуре. МЫ SPACE и ФОНД МЫ — прямые бенефициары.</p>
+    </div>
+    <div class="gc">
+      <span class="gi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M5 3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1"/><path d="M9 3h6M8 12h8M8 16h4"/></svg></span>
+      <h3>Стратегия «Российское креативное десятилетие» до 2036</h3>
+      <p>По поручению Президента РФ стратегия должна быть утверждена к 1 июня 2026 года. МЫ FORUM может стать медиаплатформой этой стратегии и получить статус официального партнёра Минэкономразвития.</p>
+    </div>
+    <div class="gc">
+      <span class="gi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+      <h3>Росмолодёжь.Гранты: до 2,5 млн ₽ для НКО</h3>
+      <p>В 2025 году Росмолодёжь поддержала 3&nbsp;940+ проектов. Максимальный грант для НКО — 2,5 млн ₽, для физических лиц — до 1 млн ₽. ФОНД МЫ как НКО вправе ежегодно подавать заявку.</p>
+    </div>
+    <div class="gc">
+      <span class="gi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="22" x2="21" y2="22"/><polyline points="5 11 5 22"/><polyline points="19 11 19 22"/><polyline points="9 11 9 22"/><polyline points="15 11 15 22"/><polyline points="12 2 22 11 2 11"/></svg></span>
+      <h3>ПФКИ — Президентский фонд культурных инициатив</h3>
+      <p>Конкурс 2026 года открыт с 15 апреля по 30 июня 2026 г. МЫ SPACE и МЫ FORUM полностью соответствуют тематическим требованиям фонда.</p>
+    </div>
+    <div class="gc">
+      <span class="gi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      <h3>Правительство Москвы и Агентство креативных индустрий</h3>
+      <p>АКИ Москвы системно поддерживает пространства и события в сфере моды, искусства и дизайна. Партнёрство с АКИ открывает доступ к городским площадкам и субсидиям на аренду.</p>
+    </div>
+    <div class="gc">
+      <span class="gi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <h3>БРИКС: Молодёжный форум и Fashion Summit</h3>
+      <p>Россия активно продвигает молодёжную повестку в рамках председательства в БРИКС. МЫ COLLAB может стать официальным медиапартнёром молодёжного трека БРИКС-2026.</p>
+    </div>
+  </div>
+
+  <div class="law-band">
+    <div class="law-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+    <div>
+      <h3>Цитата закона: Федеральный закон № 330-ФЗ, статья 8</h3>
+      <p>«Органы государственной власти субъектов Российской Федерации вправе оказывать поддержку субъектам деятельности в сфере креативных (творческих) индустрий, в том числе посредством предоставления субсидий, имущественной поддержки, информационного содействия.»</p>
+      <small>Источник: Федеральный закон от 08.08.2024 № 330-ФЗ, вступил в силу 05.02.2025 — creative.hse.ru, msp.lenobl.ru</small>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- COLLAB -->
+<section class="sec" style="background:var(--bg)">
+<div class="w">
+  <div class="tc">
+    <div class="tc-img">
+      <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/0ba46480-ef5a-4d3e-a707-4959143f9fd0.png"
+        alt="Молодёжный мурал-арт — девушка с цветами на здании"
+        width="2048" height="2048" loading="lazy">
+    </div>
+    <div class="tc-tx">
+      <p class="sec-ey">Наше видение</p>
+      <h2 class="sec-h">Как мы продаём партнёрство</h2>
+      <p style="color:var(--mut);font-size:var(--tx-base);line-height:1.8;max-width:none;margin-bottom:var(--s4)">МЫ не продаём рекламу. Мы предлагаем брендам, региональным властям и международным партнёрам доступ к самой живой молодёжной аудитории России через со-творчество.</p>
+      <ul class="dash-list">
+        <li>Со-брендинг событий (naming): «МЫ SPACE by [Бренд]»</li>
+        <li>Губернаторские интервью — эксклюзив журнала + госпресс</li>
+        <li>Гранты через ПФКИ и Росмолодёжь — без коммерческого бюджета</li>
+        <li>Международные лицензии — монетизация контента в СНГ/БРИКС</li>
+        <li>Корпоративные партнёры ФОНДА МЫ — ESG-повестка</li>
+        <li>Продажа арт-объектов — новый рынок молодого российского арта</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section class="sec" id="roadmap" style="background:var(--bg2)">
+<div class="w">
+  <p class="sec-ey">Роадмап</p>
+  <h2 class="sec-h">От идеи к экосистеме</h2>
+  <p class="sec-sub">Поэтапный запуск: сначала самые быстрые в реализации продукты, затем — масштабирование через государственные программы и международные коллаборации.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">III</div>
+      <div class="tl-box">
+        <p class="tl-ph">2026 / III квартал</p>
+        <h3>Запуск пилота МЫ SPACE</h3>
+        <p>Первая локация в Москве или регионе. Переговоры с девелопером / городом. Первый показ молодых дизайнеров. Подача заявки в ПФКИ (дедлайн 30 июня 2026).</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">IV</div>
+      <div class="tl-box">
+        <p class="tl-ph">2026 / IV квартал</p>
+        <h3>МЫ GALA + регистрация ФОНД МЫ</h3>
+        <p>Первый закрытый приём «Таланты и власть». Регистрация НКО — ФОНД МЫ. Подача заявки на Росмолодёжь.Гранты (первый сезон 2027).</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">2027</div>
+      <div class="tl-box">
+        <p class="tl-ph">2027 / I–II квартал</p>
+        <h3>МЫ FASHION WEEK + МЫ DIGITAL</h3>
+        <p>Первая сезонная Неделя моды МЫ. Запуск подкаст-студии и нативных спецпроектов с 3–5 брендами-партнёрами.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">2027</div>
+      <div class="tl-box">
+        <p class="tl-ph">2027 / III–IV квартал</p>
+        <h3>МЫ FORUM — первый ежегодный форум</h3>
+        <p>Всероссийский форум молодых лидеров. Партнёрство с Минэкономразвития в рамках Стратегии креативного десятилетия. Первые международные гости из БРИКС.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">2028</div>
+      <div class="tl-box">
+        <p class="tl-ph">2028+</p>
+        <h3>МЫ COLLAB — международный масштаб</h3>
+        <p>Лицензионные соглашения с изданиями СНГ и БРИКС. Совместные коллекции с брендами. МЫ SPACE в 3–5 городах России. Полная экосистема из 7 продуктов.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="cta">
+<div class="w" style="max-width:800px">
+  <p class="sec-ey" style="text-align:center">Следующий шаг</p>
+  <h2>Давайте строить будущее вместе</h2>
+  <p>Журнал МЫ уже занимает уникальную нишу. Нужен только правильный партнёр, который поможет превратить медиа в экосистему. Обсудим формат сотрудничества.</p>
+  <div class="cta-btns">
+    <a href="mailto:hello@wemagazine.ru" class="btn-dk">Написать нам</a>
+    <a href="https://wemagazine.ru" target="_blank" rel="noopener noreferrer" class="btn-out">wemagazine.ru →</a>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="fb-brand">
+      <h3>МЫ × Pitch 2026</h3>
+      <p>Партнёрское предложение для журнала МЫ. Апрель 2026. Все оценки дохода являются ориентировочными диапазонами и не являются финансовыми прогнозами.</p>
+    </div>
+    <div class="fc">
+      <h4>Продукты</h4>
+      <ul>
+        <li><a href="#products">МЫ SPACE</a></li>
+        <li><a href="#products">МЫ FASHION WEEK</a></li>
+        <li><a href="#products">МЫ GALA</a></li>
+        <li><a href="#products">ФОНД МЫ</a></li>
+        <li><a href="#products">МЫ DIGITAL</a></li>
+        <li><a href="#products">МЫ FORUM</a></li>
+        <li><a href="#products">МЫ COLLAB</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Ресурсы</h4>
+      <ul>
+        <li><a href="https://wemagazine.ru" target="_blank" rel="noopener noreferrer">wemagazine.ru</a></li>
+        <li><a href="https://fadm.gov.ru" target="_blank" rel="noopener noreferrer">Росмолодёжь</a></li>
+        <li><a href="https://xn--80aeeqaabljrdbg6a3ahhcl4ay9hsa.xn--p1ai" target="_blank" rel="noopener noreferrer">ПФКИ</a></li>
+        <li><a href="#revenue">Монетизация</a></li>
+        <li><a href="#roadmap">Роадмап</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 МЫ &times; Pitch. Все материалы носят информационный характер.</span>
+    <span>Закон №&nbsp;330-ФЗ &bull; fadm.gov.ru &bull; пфки.рф</span>
+  </div>
+</footer>
+</div><!-- /view-main -->
+<!-- ============================= INNER VIEW: МЫ SPACE PROJECT ============================= -->
+<div id="view-project" class="view">
+
+<!-- INNER NAV -->
+<header class="nav-bar">
+  <a href="#" onclick="showMain();return false;" class="nav-logo" style="display:flex;align-items:center;gap:var(--s3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg><img src="https://wemagazine.ru/wp-content/uploads/2023/11/cropped-logo-1200.png" alt="МЫ" /></a>
+  <nav aria-label="Навигация проекта"><ul class="nav-links">
+    <li><a href="#" onclick="switchTab('overview');return false;">Обзор</a></li>
+    <li><a href="#" onclick="switchTab('budget');return false;">Бюджет</a></li>
+    <li><a href="#" onclick="switchTab('team');return false;">Команда</a></li>
+    <li><a href="#" onclick="switchTab('revenue');return false;">Доходы</a></li>
+    <li><a href="#" onclick="switchTab('funding');return false;">Финансирование</a></li>
+  </ul></nav>
+  <div class="nav-r">
+    <button class="th-btn" data-theme-toggle aria-label="Тема">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button onclick="showMain()" class="cta-pill">← Все продукты</button>
+  </div>
+</header>
+
+<!-- INNER HERO -->
+<div class="inner-hero">
+  <img class="inner-hero-bg"
+    src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/0ba46480-ef5a-4d3e-a707-4959143f9fd0.png"
+    alt="МЫ SPACE фон" width="1920" height="1456" loading="lazy">
+  <div class="inner-hero-ovl"></div>
+  <div class="inner-hero-inner">
+    <div class="breadcrumb">
+      <a href="#" onclick="showMain();return false;">МЫ Питч 2026</a>
+      <span>›</span>
+      <a href="#" onclick="showMain();return false;">Продукты</a>
+      <span>›</span>
+      <span style="color:rgba(255,255,255,.65)">МЫ SPACE</span>
+    </div>
+    <p style="font-size:var(--tx-xs);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:var(--s4)">01 · Флагман · Полный бизнес-план</p>
+    <h1 style="font-family:var(--flogo);font-size:clamp(2.5rem,5vw,5rem);color:#fff;line-height:.95;margin-bottom:var(--s5)">МЫ SPACE</h1>
+    <p style="font-size:var(--tx-lg);color:rgba(255,255,255,.55);max-width:58ch;margin-bottom:var(--s8);line-height:1.6">Молодёжные арт-пространства нового формата — два пилотных проекта: Анадырь (Чукотка) и Владивосток (Дальний Восток)</p>
+    <div class="inner-hero-kpis">
+      <div>
+        <span class="inner-kpi-val">2</span>
+        <span class="inner-kpi-lbl">Пилотных локации</span>
+      </div>
+      <div>
+        <span class="inner-kpi-val">3,85 млн ₽</span>
+        <span class="inner-kpi-lbl">Инвестиции Анадырь</span>
+      </div>
+      <div>
+        <span class="inner-kpi-val">6,22 млн ₽</span>
+        <span class="inner-kpi-lbl">Инвестиции Владивосток</span>
+      </div>
+      <div>
+        <span class="inner-kpi-val">0%</span>
+        <span class="inner-kpi-lbl">Налог (ТОР/СПВ)</span>
+      </div>
+      <div>
+        <span class="inner-kpi-val">12 чел.</span>
+        <span class="inner-kpi-lbl">Суммарная команда</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<section class="sec" style="background:var(--bg)">
+<div class="w">
+
+  <div class="ptabs">
+    <button class="ptab active" onclick="switchTab('overview')">🗺️ Обзор проекта</button>
+    <button class="ptab" onclick="switchTab('budget')">💰 Бюджет</button>
+    <button class="ptab" onclick="switchTab('team')">👥 Команда</button>
+    <button class="ptab" onclick="switchTab('revenue')">📈 Доходы</button>
+    <button class="ptab" onclick="switchTab('funding')">🏛️ Финансирование</button>
+  </div>
+
+  <!-- TAB: OVERVIEW -->
+  <div id="tab-overview" class="ptab-content active">
+    <h2 class="sec-h" style="margin-bottom:var(--s4)">Концепция и площадки</h2>
+    <p style="color:var(--mut);margin-bottom:var(--s8);line-height:1.8;max-width:72ch">МЫ SPACE — трансформация пустующих городских объектов в арт-хабы: граффити, выставки, поп-апы, воркшопы. Каждое событие генерирует 50+ единиц контента для журнала МЫ и создаёт устойчивое молодёжное сообщество на территории.</p>
+
+    <div class="cmp-grid">
+      <!-- ПРОЕКТ 1 -->
+      <div class="cmp-col">
+        <div class="cmp-title"><span class="lbl">01</span>🧊 Анадырь, Чукотка</div>
+        <div class="cmp-row"><span class="cmp-row-k">Режим поддержки</span><span class="cmp-row-v">ТОР «Чукотка»</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Налог на прибыль</span><span class="cmp-row-v">0% (5 лет)</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Площадь</span><span class="cmp-row-v">300 м²</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Аудитория города</span><span class="cmp-row-v">~15 тыс. чел.</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Туристов/год</span><span class="cmp-row-v">~12 тыс.</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Уникальность</span><span class="cmp-row-v">Арктика, первое арт-пространство</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Целевые площадки</span><span class="cmp-row-v">АрктикПромПарк, туркластер «Какомэй»</span></div>
+      </div>
+      <!-- ПРОЕКТ 2 -->
+      <div class="cmp-col">
+        <div class="cmp-title"><span class="lbl">02</span>🌊 Владивосток, Приморье</div>
+        <div class="cmp-row"><span class="cmp-row-k">Режим поддержки</span><span class="cmp-row-v">СПВ Владивосток</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Налог на прибыль</span><span class="cmp-row-v">0% (5 лет)</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Площадь</span><span class="cmp-row-v">500 м²</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Аудитория города</span><span class="cmp-row-v">~600 тыс. чел.</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Туристов/год</span><span class="cmp-row-v">~2 млн</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Уникальность</span><span class="cmp-row-v">Азиатский хаб, БРИКС, ВЭФ</span></div>
+        <div class="cmp-row"><span class="cmp-row-k">Целевые площадки</span><span class="cmp-row-v">Промлофт портовой зоны, «Пространство Идея»</span></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--fd);font-size:var(--tx-lg);margin:var(--s8) 0 var(--s5)">Конкретные площадки</h3>
+    <div class="fund-grid">
+      <div class="fund-card">
+        <div class="fund-type">🧊 Анадырь · Основная</div>
+        <div class="fund-name">АрктикПромПарк в ТОР «Чукотка»</div>
+        <div class="fund-desc">Индустриальная площадка в режиме территории опережающего развития — 50+ резидентов, накопленные инвестиции 290+ млрд ₽. Склады и производственные объекты реконфигурируются под арт. Льготная аренда от администрации ЧАО.</div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-type">🧊 Анадырь · Туристический</div>
+        <div class="fund-name">Туристический кластер «Какомэй»</div>
+        <div class="fund-desc">Открылся ноябрь 2025 г. Первый крупный туристический хаб Чукотки: гостиница, визит-центр, пешеходные маршруты. Pop-up площадка МЫ SPACE встраивается в туристическую инфраструктуру — прямой выход на 12 тыс. туристов в год.</div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-type">🌊 Владивосток · Основная</div>
+        <div class="fund-name">Промлофт в портовой зоне СПВ</div>
+        <div class="fund-desc">Складские объекты в свободном порту Владивосток — льготная аренда для резидентов СПВ, близость к ДВФУ и набережной. Высокие потолки, сырость индустриального пространства + граффити = ДНК бренда МЫ SPACE. Площадь 500 м².</div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-type">🌊 Владивосток · Pop-up старт</div>
+        <div class="fund-name">«Пространство Идея» (Владивосток)</div>
+        <div class="fund-desc">Коворкинг-хаб с выставочными залами и сценой — готовая аудитория молодёжи и предпринимателей. Используется для первых pop-up мероприятий МЫ SPACE до открытия основной локации. Риск входа — минимальный.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: BUDGET -->
+  <div id="tab-budget" class="ptab-content">
+    <h2 class="sec-h" style="margin-bottom:var(--s2)">Бюджет переоборудования</h2>
+    <p style="color:var(--mut);margin-bottom:var(--s8);max-width:64ch;line-height:1.75">Постатейные сметы для каждого проекта. Оба проекта рассчитаны независимо — разные площади, разные климатические условия, разная конкурентная среда.</p>
+
+    <div class="ptabs" style="margin-top:0">
+      <button class="ptab active" onclick="switchBudgetTab('b-anadyr')">🧊 Анадырь</button>
+      <button class="ptab" onclick="switchBudgetTab('b-vladivostok')">🌊 Владивосток</button>
+    </div>
+
+    <div id="b-anadyr" class="ptab-content active">
+      <div class="loc-meta">
+        <div class="loc-meta-item"><strong>Анадырь, ЧАО</strong><span>ТОР «Чукотка» · 300 м² · Этап 1</span></div>
+        <div class="loc-meta-item"><strong>Климатические надбавки</strong><span>+20–35% к строительным нормам</span></div>
+        <div class="loc-meta-item"><strong>Налог на прибыль</strong><span>0% в течение 5 лет</span></div>
+        <div class="loc-meta-item"><strong>Аренда</strong><span>Льготная — через ТОР</span></div>
+      </div>
+      <table class="btable">
+        <thead><tr><th>Статья расхода</th><th>Кол-во / ед.</th><th>Сумма, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ремонт и отделка</strong> — утеплённый бетон, окраска, системы обогрева (арктический климат -30°C)</td><td>300 м²</td><td>900 000</td></tr>
+          <tr><td><strong>Галерейные системы</strong> — рейлинги, подсветка, крепления для 120+ работ</td><td>комплект</td><td>280 000</td></tr>
+          <tr><td><strong>Сцена и мультимедиа</strong> — помост 5×4 м, проектор, звук, экран LED</td><td>комплект</td><td>350 000</td></tr>
+          <tr><td><strong>Мебель и зонирование</strong> — мобильные перегородки, паллеты, лаунж-зона</td><td>комплект</td><td>220 000</td></tr>
+          <tr><td><strong>Арктическая инфраструктура</strong> — доп. теплоизоляция, антифриз, резервный обогрев</td><td>надбавка</td><td>310 000</td></tr>
+          <tr><td><strong>Графические элементы</strong> — маркировка, фасад, инсталляция «МЫ» 5 м</td><td>комплект</td><td>180 000</td></tr>
+          <tr><td><strong>Оборудование для воркшопов</strong> — столы, краски, станки трафаретной печати</td><td>комплект</td><td>130 000</td></tr>
+          <tr><td><strong>Кассовая и учётная система</strong> — POS, CRM, сканер билетов</td><td>комплект</td><td>80 000</td></tr>
+          <tr><td><strong>Логистика доставки оборудования</strong> — Анадырь / завоз (нет ж/д)</td><td>паушально</td><td>200 000</td></tr>
+          <tr><td><strong>Проектирование и авторский надзор</strong></td><td>услуги</td><td>120 000</td></tr>
+          <tr><td><strong>Резервный фонд</strong> (15%)</td><td></td><td>283 500</td></tr>
+        </tbody>
+        <tfoot>
+          <tr class="total"><td colspan="2"><strong>ИТОГО: Переоборудование Анадырь</strong></td><td>3 053 500 ₽</td></tr>
+          <tr><td colspan="2">+ Оборотный капитал (3 мес. FX)</td><td>800 000 ₽</td></tr>
+          <tr class="total"><td colspan="2"><strong>ИТОГО ИНВЕСТИЦИИ</strong></td><td>3 853 500 ₽</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div id="b-vladivostok" class="ptab-content">
+      <div class="loc-meta">
+        <div class="loc-meta-item"><strong>Владивосток, Приморский край</strong><span>СПВ · 500 м² · Этап 1</span></div>
+        <div class="loc-meta-item"><strong>Льготы</strong><span>СПВ — 0% налог 5 лет, субсидии аренды</span></div>
+        <div class="loc-meta-item"><strong>Потоки</strong><span>Студенты ДВФУ + 2 млн туристов/год</span></div>
+        <div class="loc-meta-item"><strong>Ивент-база</strong><span>ВЭФ, БРИКС-мероприятия</span></div>
+      </div>
+      <table class="btable">
+        <thead><tr><th>Статья расхода</th><th>Кол-во / ед.</th><th>Сумма, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ремонт и отделка</strong> — эпоксидный пол, покраска, промышленный стиль лофт</td><td>500 м²</td><td>1 200 000</td></tr>
+          <tr><td><strong>Галерейные системы</strong> — рейлинги премиум, LED-трек 200+ точек, арт-стены</td><td>комплект</td><td>420 000</td></tr>
+          <tr><td><strong>Большая сцена</strong> — помост 8×6 м, звук 3 кВт, свет программируемый, LED-экран 5×3 м</td><td>комплект</td><td>680 000</td></tr>
+          <tr><td><strong>Мебель и зонирование</strong> — VIP-зона, бар-стойка, модульные перегородки</td><td>комплект</td><td>380 000</td></tr>
+          <tr><td><strong>Граффити-зона</strong> — подготовка стен 120 м², краски запас на 1 год</td><td>комплект</td><td>210 000</td></tr>
+          <tr><td><strong>Вывеска и фасадная инсталляция</strong> — МЫ SPACE неон + мурал на фасад 20 м²</td><td>комплект</td><td>280 000</td></tr>
+          <tr><td><strong>Оборудование воркшопов</strong> — 3D-принтер, станки шелкографии, компьютеры дизайна</td><td>комплект</td><td>320 000</td></tr>
+          <tr><td><strong>Технологическая инфраструктура</strong> — wi-fi 6, видеонаблюдение, POS-система, CRM, онлайн-кассы</td><td>комплект</td><td>180 000</td></tr>
+          <tr><td><strong>Кухня / бар-зона</strong> — кофемашина, холодильники, посуда (доп. доход)</td><td>комплект</td><td>220 000</td></tr>
+          <tr><td><strong>Маркетинг открытия</strong> — таргет, блогеры, пресс-тур</td><td>паушально</td><td>150 000</td></tr>
+          <tr><td><strong>Проектирование и надзор</strong></td><td>услуги</td><td>180 000</td></tr>
+          <tr><td><strong>Резервный фонд</strong> (15%)</td><td></td><td>630 000</td></tr>
+        </tbody>
+        <tfoot>
+          <tr class="total"><td colspan="2"><strong>ИТОГО: Переоборудование Владивосток</strong></td><td>5 050 000 ₽</td></tr>
+          <tr><td colspan="2">+ Оборотный капитал (3 мес.)</td><td>1 170 000 ₽</td></tr>
+          <tr class="total"><td colspan="2"><strong>ИТОГО ИНВЕСТИЦИИ</strong></td><td>6 220 000 ₽</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="sumbox">
+      <div><div class="sumbox-lbl">Анадырь</div><div class="sumbox-val">3 853 500 ₽</div></div>
+      <div><div class="sumbox-lbl">Владивосток</div><div class="sumbox-val">6 220 000 ₽</div></div>
+      <div><div class="sumbox-lbl">Совокупно</div><div class="sumbox-val accent">10 073 500 ₽</div></div>
+      <div><div class="sumbox-lbl">Налоговая льгота (ТОР/СПВ)</div><div class="sumbox-val">0% × 5 лет</div></div>
+    </div>
+  </div>
+
+  <!-- TAB: TEAM -->
+  <div id="tab-team" class="ptab-content">
+    <h2 class="sec-h" style="margin-bottom:var(--s2)">Команда и обязанности</h2>
+    <p style="color:var(--mut);margin-bottom:var(--s8);max-width:64ch;line-height:1.75">Структура команды рассчитана отдельно для каждой локации. Анадырь — компактная команда с совмещением ролей. Владивосток — более широкий штат под высокий трафик.</p>
+
+    <div class="ptabs" style="margin-top:0">
+      <button class="ptab active" onclick="switchTeamTab('team-anadyr')">🧊 Анадырь (5 чел.)</button>
+      <button class="ptab" onclick="switchTeamTab('team-vladivostok')">🌊 Владивосток (7 чел.)</button>
+    </div>
+
+    <div id="team-anadyr" class="ptab-content active">
+      <table class="team-tbl">
+        <thead><tr><th>Должность</th><th>Кол-во</th><th>Ключевые обязанности</th><th>ФОТ ₽/мес.</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Директор пространства</strong></td><td>1</td>
+            <td>Операционное управление, отношения с ТОР и городом, партнёрства с брендами, P&L ответственность, отчётность в МЫ</td>
+            <td>95 000</td>
+          </tr>
+          <tr>
+            <td><strong>Куратор / арт-менеджер</strong></td><td>1</td>
+            <td>Формирование выставочной программы, работа с художниками, договоры аренды стен, продажа арт-объектов, комиссия 20%, связи с локальными арт-сообществами ЧАО</td>
+            <td>70 000</td>
+          </tr>
+          <tr>
+            <td><strong>Координатор событий</strong></td><td>1</td>
+            <td>Планирование мероприятий, продажа билетов, модерация воркшопов, граффити-сессии, коммуникация с участниками, онлайн-кассы</td>
+            <td>60 000</td>
+          </tr>
+          <tr>
+            <td><strong>SMM / Контент-менеджер</strong></td><td>1</td>
+            <td>Instagram, VK, Telegram — минимум 1 пост/день, 50+ единиц контента с каждого события, репортажи для журнала МЫ, съёмка, монтаж</td>
+            <td>55 000</td>
+          </tr>
+          <tr>
+            <td><strong>Администратор / кассир</strong></td><td>1</td>
+            <td>Приём посетителей, продажа билетов и мерча, учёт склада, техническое обслуживание, уборка, общий ресерч</td>
+            <td>48 000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="total"><td colspan="3"><strong>Итого ФОТ · Анадырь (нетто)</strong></td><td>328 000 ₽</td></tr>
+          <tr><td colspan="3">+ Страховые взносы ~30,2%</td><td>99 056 ₽</td></tr>
+          <tr class="total"><td colspan="3"><strong>Полный ФОТ · Анадырь</strong></td><td>427 056 ₽/мес.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div id="team-vladivostok" class="ptab-content">
+      <table class="team-tbl">
+        <thead><tr><th>Должность</th><th>Кол-во</th><th>Ключевые обязанности</th><th>ФОТ ₽/мес.</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Директор пространства</strong></td><td>1</td>
+            <td>Стратегия развития, работа с СПВ, партнёрства с ДВФУ и ВЭФ, бюджет P&L, региональные партнёрства, ротация в МЫ FORUM и МЫ FASHION WEEK</td>
+            <td>120 000</td>
+          </tr>
+          <tr>
+            <td><strong>Куратор / арт-директор</strong></td><td>1</td>
+            <td>Выставочная программа (8–12 экспозиций/год), работа с 40+ художниками, международные арт-резиденции (БРИКС), продажи арт-объектов, кросс-экспозиция с АКИ</td>
+            <td>90 000</td>
+          </tr>
+          <tr>
+            <td><strong>Менеджер событий</strong></td><td>1</td>
+            <td>Планирование и продажа ивентов (10–16/год), координация партнёров, технический райдер, VIP-программа, питчинг проектов на ВЭФ</td>
+            <td>80 000</td>
+          </tr>
+          <tr>
+            <td><strong>Менеджер по продажам</strong></td><td>1</td>
+            <td>B2B-продажи спонсорских пакетов, переговоры с брендами, naming rights, корпоративные мероприятия, выполнение плана 2–4 млн ₽/год</td>
+            <td>75 000 + % от сделок</td>
+          </tr>
+          <tr>
+            <td><strong>SMM / медиапродюсер</strong></td><td>1</td>
+            <td>Digital-контент: Instagram, VK, YouTube Shorts, Telegram, 80+ единиц/событие, репортажи в журнал МЫ, видеопродакшн, коллаборации с инфлюенсерами</td>
+            <td>70 000</td>
+          </tr>
+          <tr>
+            <td><strong>Бариста / менеджер бара</strong></td><td>1</td>
+            <td>Управление кофе-баром и напитками, дополнительный доход пространства, работа в дни событий и открытые часы, учёт склада</td>
+            <td>52 000</td>
+          </tr>
+          <tr>
+            <td><strong>Администратор</strong></td><td>1</td>
+            <td>Reception, продажа билетов, мерч-точка, технический ассистент событий, координация волонтёров</td>
+            <td>52 000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="total"><td colspan="3"><strong>Итого ФОТ · Владивосток (нетто)</strong></td><td>539 000 ₽</td></tr>
+          <tr><td colspan="3">+ Страховые взносы ~30,2%</td><td>162 778 ₽</td></tr>
+          <tr class="total"><td colspan="3"><strong>Полный ФОТ · Владивосток</strong></td><td>701 778 ₽/мес.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB: REVENUE -->
+  <div id="tab-revenue" class="ptab-content">
+    <h2 class="sec-h" style="margin-bottom:var(--s2)">Потоки доходов</h2>
+    <p style="color:var(--mut);margin-bottom:var(--s8);max-width:64ch;line-height:1.75">Каждая локация монетизируется по 6 каналам дохода. Прогнозы — осторожный диапазон (мин–макс) на основе аналогов ивент-рынка России.</p>
+
+    <div class="rev-grid-light">
+      <div class="rev-card-light">
+        <span class="rcl-amt">🎟️ Билеты на события</span>
+        <div class="rcl-title">Продажа билетов</div>
+        <div class="rcl-desc">4–8 крупных событий/год: открытия выставок, ночные граффити-батлы, поп-апы дизайнеров<br><br>
+        🧊 Анадырь: 400–800 тыс. ₽/год<br>🌊 Владивосток: 1,5–3,5 млн ₽/год</div>
+      </div>
+      <div class="rev-card-light">
+        <span class="rcl-amt">🤝 Корпоративное партнёрство</span>
+        <div class="rcl-title">Naming rights + спонсорство</div>
+        <div class="rcl-desc">Именные пакеты, брендирование стен, co-branded события с региональными компаниями и банками<br><br>
+        🧊 Анадырь: 300–600 тыс. ₽/год<br>🌊 Владивосток: 1,5–4 млн ₽/год</div>
+      </div>
+      <div class="rev-card-light">
+        <span class="rcl-amt">🎨 Продажа арт-объектов</span>
+        <div class="rcl-title">Комиссия 20% с продаж</div>
+        <div class="rcl-desc">Молодые художники продают работы на площадке МЫ SPACE, журнал получает 20% с каждой сделки<br><br>
+        🧊 Анадырь: 100–300 тыс. ₽/год<br>🌊 Владивосток: 500–1,5 млн ₽/год</div>
+      </div>
+      <div class="rev-card-light">
+        <span class="rcl-amt">🎓 Воркшопы и мастер-классы</span>
+        <div class="rcl-title">Образовательные программы</div>
+        <div class="rcl-desc">Граффити-воркшопы, шелкография, цифровой дизайн — 10–20 программ/год. Ценник 1,5–3 тыс. ₽ с участника<br><br>
+        🧊 Анадырь: 100–250 тыс. ₽/год<br>🌊 Владивосток: 400–900 тыс. ₽/год</div>
+      </div>
+      <div class="rev-card-light">
+        <span class="rcl-amt">☕ Кофе-бар и мерч</span>
+        <div class="rcl-title">F&B + мерч журнала МЫ</div>
+        <div class="rcl-desc">Кофе-точка в дни событий + мерч (футболки, принты, постеры с граффити-принтами молодых художников)<br><br>
+        🧊 Анадырь: —<br>🌊 Владивосток: 500–1,2 млн ₽/год</div>
+      </div>
+      <div class="rev-card-light">
+        <span class="rcl-amt">📸 Контент для журнала МЫ</span>
+        <div class="rcl-title">50+ единиц контента / событие</div>
+        <div class="rcl-desc">МЫ SPACE — машина по производству контента. Каждое событие = материалы для 2–3 статей журнала + digital-контент + SMM. Монетизируется через нативную рекламу журнала<br><br>
+        Суммарный вклад: 1–2 млн ₽/год по обеим локациям</div>
+      </div>
+    </div>
+
+    <div class="sumbox" style="margin-top:var(--s10)">
+      <div>
+        <div class="sumbox-lbl">🧊 Анадырь — Год 1 (мин–макс)</div>
+        <div class="sumbox-val">1,0–2,0 млн ₽</div>
+      </div>
+      <div>
+        <div class="sumbox-lbl">🌊 Владивосток — Год 1 (мин–макс)</div>
+        <div class="sumbox-val">4,4–11,1 млн ₽</div>
+      </div>
+      <div>
+        <div class="sumbox-lbl">Суммарно обе локации</div>
+        <div class="sumbox-val accent">5,4–13,1 млн ₽/год</div>
+      </div>
+      <div>
+        <div class="sumbox-lbl">Горизонт окупаемости</div>
+        <div class="sumbox-val">2–3 года</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: FUNDING -->
+  <div id="tab-funding" class="ptab-content">
+    <h2 class="sec-h" style="margin-bottom:var(--s2)">Источники финансирования</h2>
+    <p style="color:var(--mut);margin-bottom:var(--s8);max-width:64ch;line-height:1.75">Проект может быть полностью или частично профинансирован через государственные программы — без привлечения коммерческого долга.</p>
+
+    <div class="fund-grid">
+      <div class="fund-card">
+        <div class="fund-type">🏆 Грант · Культура и молодёжь</div>
+        <div class="fund-name">ПФКИ — Президентский фонд культурных инициатив</div>
+        <div class="fund-amount">до 10 млн ₽</div>
+        <div class="fund-desc">Конкурс 2026 открыт с 15 апреля по 30 июня 2026 г. МЫ SPACE полностью соответствует тематике: «Молодёжь и культура», «Арт-среда», «Регионы». Рекомендуется подавать отдельно на каждую локацию. Сайт: пфки.рф</div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-type">🏆 Грант · НКО / Молодёжь</div>
+        <div class="fund-name">Росмолодёжь.Гранты (через ФОНД МЫ как НКО)</div>
+        <div class="fund-amount">до 2,5 млн ₽</div>
+        <div class="fund-desc">ФОНД МЫ регистрируется как НКО и ежегодно подаёт заявку. МЫ SPACE и МЫ FORUM — целевые проекты. Сезон 2026 открыт. fadm.gov.ru</div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-type">🏛️ Льготы · Инвестиционный режим</div>
+        <div class="fund-name">ТОР «Чукотка» — для проекта Анадырь</div>
+        <div class="fund-amount">0% налог 5 лет</div>
+        <div class="fund-desc">Резиденты ТОР «Чукотка» получают: 0% налог на прибыль первые 5 лет, льготы по страховым взносам (7,6%), субсидированную аренду от 1 ₽/м². Минимальный объём инвестиций — 500 тыс. ₽. Проект МЫ SPACE превышает порог.</div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-type">🏛️ Льготы · Инвестиционный режим</div>
+        <div class="fund-name">СПВ Владивосток — для проекта Владивосток</div>
+        <div class="fund-amount">0% налог 5 лет</div>
+        <div class="fund-desc">Свободный порт Владивосток — льготы резидентам: 0% налог на прибыль (первые 5 лет → 10% далее), льготная аренда помещений, упрощённые разрешительные процедуры. Особенно выгодно для арт-проектов в портовой зоне.</div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-type">🏙️ Субсидия · Регион</div>
+        <div class="fund-name">АКИ Москвы / региональные культурные фонды</div>
+        <div class="fund-amount">до 3 млн ₽</div>
+        <div class="fund-desc">Агентство креативных индустрий Москвы системно поддерживает арт-пространства. Для региональных проектов — аналогичные программы в Приморском крае и ЧАО. Форма поддержки: субсидии на аренду, имущественная поддержка.</div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-type">🤝 Партнёрство · Бизнес</div>
+        <div class="fund-name">Корпоративные партнёры и named sponsors</div>
+        <div class="fund-amount">2–5 млн ₽</div>
+        <div class="fund-desc">Якорный спонсор получает: naming rights пространства «МЫ SPACE by [Бренд]», брендинг на всех ивентах, лого в журнале МЫ, VIP-места на GALA. Целевые отрасли: банки, телеком, FMCG, нефтегаз (ЧАО), девелопмент (Владивосток).</div>
+      </div>
+    </div>
+
+    <div class="sumbox">
+      <div>
+        <div class="sumbox-lbl">Гранты (ПФКИ + Росмолодёжь)</div>
+        <div class="sumbox-val">до 12,5 млн ₽</div>
+      </div>
+      <div>
+        <div class="sumbox-lbl">Налоговая экономия (ТОР/СПВ)</div>
+        <div class="sumbox-val">~2–3 млн ₽/5 лет</div>
+      </div>
+      <div>
+        <div class="sumbox-lbl">Корп. партнёрство</div>
+        <div class="sumbox-val">2–5 млн ₽</div>
+      </div>
+      <div>
+        <div class="sumbox-lbl">Потребность собственных средств</div>
+        <div class="sumbox-val accent">минимальная</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+</div><!-- /view-project -->
+
+<script>
+(function(){
+  // Theme toggle
+  var r=document.documentElement;
+  var d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  r.setAttribute('data-theme',d);
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(t){
+    t.addEventListener('click',function(){
+      d=d==='dark'?'light':'dark';
+      r.setAttribute('data-theme',d);
+      document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+        btn.innerHTML=d==='dark'?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      });
+    });
+  });
+})();
+
+function showProject(){
+  document.getElementById('view-main').classList.remove('active');
+  document.getElementById('view-project').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showMain(){
+  document.getElementById('view-project').classList.remove('active');
+  document.getElementById('view-main').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function switchTab(name){
+  document.querySelectorAll('#view-project .ptab-content').forEach(function(el){
+    if(el.id && el.id.startsWith('tab-')) el.classList.remove('active');
+  });
+  var target=document.getElementById('tab-'+name);
+  if(target) target.classList.add('active');
+  // sync tab buttons
+  var allTabs=document.querySelectorAll('#view-project .ptabs:first-of-type .ptab');
+  allTabs.forEach(function(b,i){
+    var names=['overview','budget','team','revenue','funding'];
+    b.classList.toggle('active', names[i]===name);
+  });
+}
+
+function switchBudgetTab(id){
+  ['b-anadyr','b-vladivostok'].forEach(function(n){
+    var el=document.getElementById(n);
+    if(el) el.classList.remove('active');
+  });
+  var el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('#tab-budget .ptab').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('onclick').indexOf(id)!==-1);
+  });
+}
+
+function switchTeamTab(id){
+  ['team-anadyr','team-vladivostok'].forEach(function(n){
+    var el=document.getElementById(n);
+    if(el) el.classList.remove('active');
+  });
+  var el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('#tab-team .ptab').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('onclick').indexOf(id)!==-1);
+  });
+}
+
+// keyboard support for clickable cards
+document.querySelectorAll('.feat-card.clickable').forEach(function(el){
+  el.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();showProject();}
+  });
+});
+</script>
+</body>
+</html>
